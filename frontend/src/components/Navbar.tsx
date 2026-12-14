@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { toggleLang, useT } from "../i18n";
 import { Chat, Close, Menu } from "./Icons";
@@ -37,7 +37,33 @@ export function Navbar() {
     projects: t.nav.projects,
     contact: t.nav.contact,
   };
-  const close = () => setOpen(false);
+  // Cerrar el menú durante el tap cancela el scroll al ancla, así que con el menú
+  // abierto se cierra primero y se navega cuando terminó de cerrarse.
+  const pending = useRef<SectionId | null>(null);
+  const onNavClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (!open) return; // menú cerrado: navegación nativa
+    e.preventDefault();
+    pending.current = e.currentTarget.hash.slice(1) as SectionId;
+    setOpen(false);
+  };
+  const onMenuClosed = () => {
+    const id = pending.current;
+    pending.current = null;
+    if (!id) return;
+    history.pushState(null, "", `#${id}`);
+    document.getElementById(id)?.scrollIntoView(); // respeta scroll-behavior (smooth / reduce motion)
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      document.querySelector<HTMLButtonElement>('[aria-controls="mobile-menu"]')?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <header className="gutter-shell sticky top-0 z-50 bg-white/85 backdrop-blur-md sm:rounded-t-[2.5rem]">
@@ -47,7 +73,7 @@ export function Navbar() {
       >
         <a
           href="#hero"
-          onClick={close}
+          onClick={onNavClick}
           aria-label={`${profile.name}, ${t.nav.home}`}
           className="grid h-12 w-12 place-items-center rounded-full bg-ink text-sm font-bold tracking-tight text-accent transition-transform duration-150 ease-out-strong active:scale-[0.97]"
         >
@@ -102,7 +128,7 @@ export function Navbar() {
         </div>
       </nav>
 
-      <AnimatePresence initial={false}>
+      <AnimatePresence initial={false} onExitComplete={onMenuClosed}>
         {open && (
           <motion.div
             id="mobile-menu"
@@ -110,14 +136,14 @@ export function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
-            className="overflow-hidden md:hidden"
+            className="gutter-shell absolute inset-x-0 top-full overflow-hidden rounded-b-[2rem] bg-white shadow-[0_24px_40px_-24px_rgba(10,12,10,0.35)] md:hidden"
           >
-            <ul className="flex flex-col gap-2 pb-5">
+            <ul className="flex flex-col gap-2 pb-5 pt-1">
               {sections.map((id) => (
                 <li key={id}>
                   <a
                     href={`#${id}`}
-                    onClick={close}
+                    onClick={onNavClick}
                     aria-current={active === id ? "location" : undefined}
                     className={`block rounded-2xl px-5 py-3.5 text-base ${
                       active === id ? "bg-accent" : "bg-mist"
