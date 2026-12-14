@@ -16,6 +16,7 @@ export default class Sizes {
   }
   public $sizeViewport: HTMLElement
   public emitter: EventEmitter<IEvents>;
+  private observer: ResizeObserver;
 
   /**
    * Constructor
@@ -32,9 +33,10 @@ export default class Sizes {
       height: 0
     }
 
-    // Resize event
+    // Observa el contenedor: cubre giro de pantalla, cambios de grilla y de la ventana.
     this.resize = this.resize.bind(this)
-    window.addEventListener('resize', this.resize)
+    this.observer = new ResizeObserver(this.resize)
+    this.observer.observe(this.$sizeViewport)
 
     this.resize()
   }
@@ -65,9 +67,9 @@ export default class Sizes {
   }
 
   /**
-   * Quita el listener de resize de la ventana.
+   * Deja de observar el contenedor.
    */
   destroy() {
-    window.removeEventListener('resize', this.resize)
+    this.observer.disconnect()
   }
 }

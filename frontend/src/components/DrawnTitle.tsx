@@ -1,4 +1,4 @@
-import type { Ref } from "react";
+import type { CSSProperties, Ref } from "react";
 import { BASELINE, LINE_HEIGHT, titleGlyphs } from "../data/titleGlyphs";
 
 // Retardo del primer glifo de cada línea y escalonado entre glifos (ms); useDrawIn los lee de data-delay.
@@ -22,13 +22,20 @@ export function DrawnTitle({
   const glyphs = (mode: "outline" | "fill") =>
     data.map((d, li) => (
       <g key={li} transform={`translate(0 ${BASELINE + li * LINE_HEIGHT})`}>
-        {d.glyphs.map((p, gi) =>
-          mode === "outline" ? (
-            <path key={gi} d={p} data-delay={GLYPH_DELAY + gi * GLYPH_STEP} />
-          ) : (
-            <path key={gi} d={p} />
-          ),
-        )}
+        {/* Centrado de cada línea en mobile; en desktop (lg) vuelve a alinearse a la izquierda.
+            En SVG, los px de un transform CSS equivalen a unidades del viewBox. */}
+        <g
+          style={{ "--dx": `${(width - d.width) / 2}px` } as CSSProperties}
+          className="translate-x-[var(--dx)] lg:translate-x-0"
+        >
+          {d.glyphs.map((p, gi) =>
+            mode === "outline" ? (
+              <path key={gi} d={p} data-delay={GLYPH_DELAY + gi * GLYPH_STEP} />
+            ) : (
+              <path key={gi} d={p} />
+            ),
+          )}
+        </g>
       </g>
     ));
 

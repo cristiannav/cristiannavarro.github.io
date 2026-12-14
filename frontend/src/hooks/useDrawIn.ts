@@ -31,6 +31,8 @@ let played = false;
 export function useDrawIn(resetKey: string) {
   const svgRef = useRef<SVGSVGElement>(null);
   const reduced = usePrefersReducedMotion();
+  // El reloj sobrevive al cambio de idioma: el dibujo sigue donde iba con los nuevos contornos.
+  const clockRef = useRef(0);
 
   useLayoutEffect(() => {
     const svg = svgRef.current;
@@ -64,16 +66,15 @@ export function useDrawIn(resetKey: string) {
       fill.style.opacity = `${f}`;
     };
 
-    let clock = 0;
     let last: number | null = null;
     let raf = 0;
     let onScreen = true;
 
     const frame = (now: number) => {
-      if (last !== null) clock += now - last;
+      if (last !== null) clockRef.current += now - last;
       last = now;
-      render(clock);
-      if (clock >= END) {
+      render(clockRef.current);
+      if (clockRef.current >= END) {
         played = true;
         raf = 0;
         stop();
@@ -101,7 +102,7 @@ export function useDrawIn(resetKey: string) {
       document.removeEventListener("visibilitychange", update);
     };
 
-    render(0);
+    render(clockRef.current);
     io.observe(svg);
     document.addEventListener("visibilitychange", update);
     update();

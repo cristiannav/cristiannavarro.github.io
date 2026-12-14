@@ -44,9 +44,7 @@ export default class World {
     this.sizes = new Sizes({ dom: option.dom })
 
     this.sizes.$on('resize', () => {
-      this.renderer.setSize(Number(this.sizes.viewport.width), Number(this.sizes.viewport.height))
-      this.camera.aspect = Number(this.sizes.viewport.width) / Number(this.sizes.viewport.height)
-      this.camera.updateProjectionMatrix()
+      this.basic.fit(this.sizes.viewport.width, this.sizes.viewport.height)
     })
 
     this.resources = new Resources(async () => {

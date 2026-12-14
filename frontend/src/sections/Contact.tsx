@@ -116,7 +116,7 @@ export function Contact() {
           </form>
         </div>
 
-        <div className="min-h-[360px] overflow-hidden rounded-[1.75rem] bg-ink lg:col-span-6 lg:min-h-[560px]">
+        <div className="relative order-first h-[clamp(240px,min(85vw,75svh),460px)] overflow-hidden rounded-[1.75rem] bg-ink lg:order-none lg:col-span-6 lg:h-auto lg:min-h-[560px]">
           <Suspense fallback={<div className="relative h-full min-h-[inherit]"><Loading /></div>}>
             <EarthCanvas />
           </Suspense>

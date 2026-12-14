@@ -50,11 +50,11 @@ export function Block({
   children: ReactNode;
 }) {
   return (
-    <div className="grid gap-6 border-t border-line py-10 lg:grid-cols-12 lg:gap-8 lg:py-12">
-      <motion.h3 {...revealOnView} variants={rise} className="text-xl font-semibold lg:col-span-4">
+    <div className="grid gap-6 border-t border-line py-10 lg:py-12 xl:grid-cols-12 xl:gap-8">
+      <motion.h3 {...revealOnView} variants={rise} className="text-xl font-semibold xl:col-span-4">
         {title}
       </motion.h3>
-      <div className="lg:col-span-8">{children}</div>
+      <div className="xl:col-span-8">{children}</div>
     </div>
   );
 }

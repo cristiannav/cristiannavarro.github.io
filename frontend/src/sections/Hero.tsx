@@ -27,7 +27,7 @@ export function Hero() {
     >
       <motion.div initial="hidden" animate="show" variants={group}>
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          <motion.div variants={group} className="lg:col-span-7">
+          <motion.div variants={group} className="text-center lg:col-span-7 lg:text-left">
             <motion.p
               variants={item}
               className="text-xl font-medium text-accent sm:text-2xl lg:text-[1.75rem]"
@@ -39,11 +39,11 @@ export function Hero() {
               className="mt-4 text-[clamp(2.4rem,5.6vw,5.75rem)] lg:mt-6"
             >
               <span className="sr-only">{t.hero.titleLines.join(" ")}</span>
-              <DrawnTitle lines={t.hero.titleLines} svgRef={titleRef} />
+              <DrawnTitle lines={t.hero.titleLines} svgRef={titleRef} className="mx-auto lg:mx-0" />
             </h1>
             <motion.div
               variants={item}
-              className="mt-8 flex flex-wrap items-center gap-3 lg:mt-12"
+              className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:mt-12 lg:justify-start"
             >
               <a href="#contact" className="btn-primary">
                 {t.hero.cta}
@@ -63,7 +63,7 @@ export function Hero() {
                 transition: { duration: 0.9, ease },
               },
             }}
-            className="relative mx-auto w-full max-w-[22rem] lg:col-span-5 lg:mr-0"
+            className="relative mx-auto w-full max-w-[22rem] lg:col-span-5 lg:mr-0 [@media(orientation:landscape)_and_(max-height:500px)]:max-w-[14rem]"
           >
             <img
               src={profile.photo}
@@ -82,7 +82,7 @@ export function Hero() {
         >
           <motion.p
             variants={item}
-            className="max-w-lg text-lg font-light leading-relaxed text-neutral-400 lg:col-span-5"
+            className="mx-auto max-w-lg text-center text-lg font-light leading-relaxed text-neutral-400 lg:col-span-5 lg:mx-0 lg:text-left"
           >
             {t.hero.intro}
           </motion.p>
@@ -90,8 +90,8 @@ export function Hero() {
             {stats.map((s) => (
               <motion.div
                 variants={item}
-                key={s.label}
-                className="flex flex-col border-b border-white/20 pb-3"
+                key={s.value}
+                className="flex flex-col border-b border-white/20 pb-3 text-center lg:text-left"
               >
                 <dt className="text-sm text-neutral-300 sm:text-base">
                   {s.label}

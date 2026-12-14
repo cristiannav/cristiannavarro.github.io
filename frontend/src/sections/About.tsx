@@ -16,15 +16,15 @@ export function About() {
   ];
   return (
     <Section id="about" title={t.about.title} revealTitle>
-      <div className="grid gap-10 pb-14 lg:grid-cols-12 lg:gap-8 lg:pb-20">
+      <div className="grid gap-10 pb-14 lg:pb-20 xl:grid-cols-12 xl:gap-8">
         <WordReveal
           text={profile.summary}
-          className="text-xl font-light leading-relaxed sm:text-2xl sm:leading-relaxed lg:col-span-8 lg:col-start-5"
+          className="text-xl font-light leading-relaxed sm:text-2xl sm:leading-relaxed xl:col-span-8 xl:col-start-5"
         />
         <motion.div
           {...revealOnView}
           variants={rise}
-          className="flex flex-wrap items-center gap-x-8 gap-y-4 lg:col-span-8 lg:col-start-5"
+          className="flex flex-wrap items-center gap-x-8 gap-y-4 xl:col-span-8 xl:col-start-5"
         >
           <p className="text-muted">
             {t.about.location}:{" "}

@@ -6,9 +6,9 @@ export function Education() {
   const { education } = useT();
   return (
     <motion.ul {...revealOnView} variants={stagger()} className="border-b border-line">
-      {education.map((e) => (
+      {education.map((e, i) => (
         <motion.li
-          key={e.title}
+          key={i}
           variants={rise}
           className="grid gap-1 border-t border-line py-5 first:border-t-0 sm:grid-cols-[10rem_1fr] sm:gap-6"
         >
