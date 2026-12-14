@@ -1,17 +1,7 @@
-//import { useState } from "react";
 import { motion, type Variants } from "framer-motion";
 import { useT } from "../i18n";
 import { DrawnTitle } from "../components/DrawnTitle";
 import { useDrawLoop } from "../hooks/useDrawLoop";
-
-/*const stack = [
-  { slug: "react", name: "React" },
-  { slug: "typescript", name: "TypeScript" },
-  { slug: "nodedotjs", name: "Node.js" },
-  { slug: "nestjs", name: "NestJS" },
-  { slug: "docker", name: "Docker" },
-  { slug: "linux", name: "Linux" },
-];*/
 
 const ease = [0.23, 1, 0.32, 1] as const;
 const group: Variants = { show: { transition: { staggerChildren: 0.07 } } };
@@ -19,46 +9,6 @@ const item: Variants = {
   hidden: { opacity: 0, y: 18 },
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
 };
-
-/** Tarjeta "Stack principal": el ícono resaltado sigue al puntero y nombra la tecnología. */
-/*function StackCard({ label }: { label: string }) {
-  const [active, setActive] = useState(stack[0].slug);
-  const current = stack.find((s) => s.slug === active)!;
-  return (
-    <div className="rounded-3xl border border-white/10 bg-ink-soft/90 p-5 backdrop-blur-md">
-      <p className="text-center text-sm text-neutral-300">
-        {label}: <span className="font-medium text-white">{current.name}</span>
-      </p>
-      <ul
-        className="mt-4 grid grid-cols-3 justify-items-center gap-2.5"
-        onMouseLeave={() => setActive(stack[0].slug)}
-      >
-        {stack.map((s) => (
-          <li
-            key={s.slug}
-            onMouseEnter={() => setActive(s.slug)}
-            className="relative grid h-12 w-12 place-items-center rounded-full border border-white/15"
-          >
-            {active === s.slug && (
-              <motion.span
-                layoutId="stack-highlight"
-                transition={{ type: "spring", duration: 0.4, bounce: 0.15 }}
-                className="absolute inset-0 rounded-full bg-white"
-              />
-            )}
-            <img
-              src={`/icons/${s.slug}.svg`}
-              alt={s.name}
-              width={20}
-              height={20}
-              className={`relative transition-[filter] duration-200 ${active === s.slug ? "invert" : ""}`}
-            />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}*/
 
 export function Hero() {
   const { t, profile } = useT();

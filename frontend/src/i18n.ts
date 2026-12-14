@@ -28,7 +28,6 @@ const ui = {
         "Senior Full Stack Developer en Buenos Aires. Construyo aplicaciones web de punta a punta, del frontend al backend.",
       cta: "Contactame",
       seeProjects: "Ver proyectos",
-      stack: "Stack principal",
       stats: {
         dev: "Años como desarrollador",
         it: "Años en el sector TI",
@@ -89,7 +88,6 @@ const ui = {
         "Senior Full Stack Developer based in Buenos Aires. I build web applications end to end, from frontend to backend.",
       cta: "Contact me",
       seeProjects: "See projects",
-      stack: "Main stack",
       stats: {
         dev: "Years as a developer",
         it: "Years in IT",
