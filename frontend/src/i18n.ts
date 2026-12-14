@@ -99,7 +99,7 @@ const ui = {
       intro:
         "Systems I designed and built for healthcare, internal operations and my own product.",
       impact: "Impact:",
-      visit: "Visit live site",
+      visit: "Visit site",
     },
     contact: {
       title: "Let's talk about your next project",
