@@ -1,15 +1,23 @@
-import { useState, type FormEvent } from "react";
-import { Section } from "../components/Section";
+import { lazy, Suspense, useState, type FormEvent } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { sendContact } from "../lib/api";
-import EarthCanvas from "../components/EarthCanvas";
+import Loading from "../components/Loading";
 import { useT } from "../i18n";
+
+// three.js solo se descarga cuando se renderiza el globo, no en la carga inicial.
+const EarthCanvas = lazy(() => import("../components/EarthCanvas"));
 
 type Status = "idle" | "loading" | "success" | "error";
 
+const field =
+  "w-full rounded-2xl border border-white/15 bg-ink px-4 py-3.5 text-white placeholder:text-neutral-500 transition-colors hover:border-white/25 focus:border-accent";
+
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
-  const { t } = useT();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const { t } = useT();
+  const set = (k: keyof typeof form) => (e: { target: { value: string } }) =>
+    setForm({ ...form, [k]: e.target.value });
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -24,54 +32,53 @@ export function Contact() {
   }
 
   return (
-    <Section id="contact">
-      <div className="grid items-stretch gap-10 md:grid-cols-2">
-        {/* Encabezado + formulario: debajo del globo en mobile, izquierda en desktop */}
-        <div className="order-2 md:order-1">
-          <p className="mb-2 text-sm font-medium uppercase tracking-widest text-neon-cyan">
-            {t.contact.eyebrow}
-          </p>
-          <h2 className="mb-8 text-3xl font-bold text-white sm:text-4xl">
+    <section id="contact" aria-labelledby="contact-title" className="panel-dark scroll-mt-24 py-12 sm:py-14 lg:py-16">
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-6">
+          <h2
+            id="contact-title"
+            className="max-w-lg text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.04] tracking-tight"
+          >
             {t.contact.title}
           </h2>
-          <form
-            onSubmit={handleSubmit}
-            className="glass space-y-4 rounded-2xl p-6"
-          >
-            <div>
-              <label htmlFor="contact-name" className="sr-only">
-                {t.contact.name}
-              </label>
-              <input
-                id="contact-name"
-                name="name"
-                autoComplete="name"
-                required
-                minLength={2}
-                placeholder={t.contact.name}
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="w-full rounded-lg border border-white/10 bg-base-900 px-4 py-3 text-white outline-none focus:border-neon-cyan"
-              />
+          <p className="mt-5 max-w-md text-lg font-light leading-relaxed text-neutral-400">{t.contact.intro}</p>
+
+          <form onSubmit={handleSubmit} className="mt-10 space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="contact-name" className="mb-2 block text-sm text-neutral-300">
+                  {t.contact.name}
+                </label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  autoComplete="name"
+                  required
+                  minLength={2}
+                  value={form.name}
+                  onChange={set("name")}
+                  className={field}
+                />
+              </div>
+              <div>
+                <label htmlFor="contact-email" className="mb-2 block text-sm text-neutral-300">
+                  {t.contact.email}
+                </label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  spellCheck={false}
+                  required
+                  value={form.email}
+                  onChange={set("email")}
+                  className={field}
+                />
+              </div>
             </div>
             <div>
-              <label htmlFor="contact-email" className="sr-only">
-                {t.contact.email}
-              </label>
-              <input
-                id="contact-email"
-                name="email"
-                autoComplete="email"
-                required
-                type="email"
-                placeholder={t.contact.email}
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="w-full rounded-lg border border-white/10 bg-base-900 px-4 py-3 text-white outline-none focus:border-neon-cyan"
-              />
-            </div>
-            <div>
-              <label htmlFor="contact-message" className="sr-only">
+              <label htmlFor="contact-message" className="mb-2 block text-sm text-neutral-300">
                 {t.contact.message}
               </label>
               <textarea
@@ -80,32 +87,41 @@ export function Contact() {
                 required
                 minLength={10}
                 rows={5}
-                placeholder={t.contact.message}
                 value={form.message}
-                onChange={(e) => setForm({ ...form, message: e.target.value })}
-                className="w-full rounded-lg border border-white/10 bg-base-900 px-4 py-3 text-white outline-none focus:border-neon-cyan"
+                onChange={set("message")}
+                className={`${field} resize-y`}
               />
             </div>
-            <button
-              type="submit"
-              disabled={status === "loading"}
-              className="w-full rounded-lg bg-gradient-to-r from-neon-cyan to-neon-blue px-6 py-3 font-medium text-base-950 transition hover:scale-[1.02] disabled:opacity-50"
-            >
-              {status === "loading" ? t.contact.sending : t.contact.send}
-            </button>
-            {status === "success" && (
-              <p className="text-sm text-emerald-400">{t.contact.success}</p>
-            )}
-            {status === "error" && (
-              <p className="text-sm text-red-400">{t.contact.error}</p>
-            )}
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <button type="submit" disabled={status === "loading"} className="btn-primary">
+                {status === "loading" ? t.contact.sending : t.contact.send}
+              </button>
+              <div aria-live="polite" className="min-h-6 text-sm">
+                <AnimatePresence mode="wait">
+                  {(status === "success" || status === "error") && (
+                    <motion.p
+                      key={status}
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className={status === "success" ? "text-accent" : "text-red-400"}
+                    >
+                      {status === "success" ? t.contact.success : t.contact.error}
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+              </div>
+            </div>
           </form>
         </div>
-        {/* Globo: arriba en mobile, derecha en desktop */}
-        <div className="order-1 min-h-[360px] md:order-2 md:min-h-0">
-          <EarthCanvas />
+
+        <div className="min-h-[360px] overflow-hidden rounded-[1.75rem] bg-ink lg:col-span-6 lg:min-h-[560px]">
+          <Suspense fallback={<div className="relative h-full min-h-[inherit]"><Loading /></div>}>
+            <EarthCanvas />
+          </Suspense>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }

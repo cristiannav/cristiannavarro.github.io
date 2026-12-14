@@ -2,6 +2,7 @@ export interface Profile {
   name: string;
   role: string;
   location: string;
+  photo: string;
   github: string;
   linkedin: string;
   summary: string;

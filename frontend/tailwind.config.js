@@ -1,18 +1,23 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
+  // Los hovers solo aplican en dispositivos con puntero real (evita "hover pegado" en touch).
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {
-        base: { 950: '#070912', 900: '#0b0f1a', 800: '#121829' },
-        neon: { cyan: '#22d3ee', violet: '#a855f7', blue: '#3b82f6' },
+        ink: { DEFAULT: '#0A0C0A', soft: '#151815' },
+        accent: { DEFAULT: '#C8F031', hover: '#D6F65E' },
+        sage: '#D4E2D2',
+        mist: '#F1F2EE',
+        line: '#E4E6E1',
+        muted: '#5D625C',
       },
       fontFamily: {
-        sans: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },
-      boxShadow: {
-        glow: '0 0 40px -10px rgba(34,211,238,0.5)',
-        'glow-violet': '0 0 40px -10px rgba(168,85,247,0.5)',
+      transitionTimingFunction: {
+        'out-strong': 'cubic-bezier(0.23, 1, 0.32, 1)',
       },
     },
   },

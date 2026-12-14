@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,19 +6,50 @@
   html {
     scroll-behavior: smooth;
   }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
   body {
-    @apply bg-base-950 text-slate-200 font-sans antialiased;
-    /* Evita el scroll horizontal en móviles si algún elemento se desborda */
+    @apply bg-sage font-sans text-ink antialiased;
     @apply overflow-x-hidden;
+  }
+  :focus-visible {
+    outline: 2px solid theme("colors.ink.DEFAULT");
+    outline-offset: 3px;
+  }
+  .panel-dark :focus-visible {
+    outline-color: theme("colors.accent.DEFAULT");
   }
 }
 
-@layer utilities {
-  .text-gradient {
-    @apply bg-gradient-to-r from-neon-cyan to-neon-blue bg-clip-text text-transparent;
+@layer components {
+  /* Márgenes laterales compartidos: el texto de las secciones claras queda
+     alineado con el texto de los paneles oscuros. */
+  .gutter-shell {
+    @apply px-3 sm:px-5 lg:px-8;
   }
-  .glass {
-    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  .gutter-content {
+    @apply px-9 sm:px-[3.75rem] lg:px-24;
+  }
+  .panel-dark {
+    @apply mx-3 rounded-[2rem] bg-ink px-6 text-white sm:mx-5 sm:px-10 lg:mx-8 lg:rounded-[2.5rem] lg:px-16;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[0.95rem] font-medium transition duration-150 ease-out-strong active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-ink hover:bg-accent-hover;
+  }
+  .btn-outline {
+    @apply btn border border-line bg-white text-ink hover:border-ink;
+  }
+  .btn-ghost-dark {
+    @apply btn text-white hover:bg-white/10;
+  }
+  .chip {
+    @apply rounded-full bg-mist px-3.5 py-1.5 text-sm text-ink;
   }
 }
 
@@ -65,7 +95,7 @@
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  color: #409eff;
+  color: #c8f031;
   font-size: 15px;
   letter-spacing: 2px;
   overflow: hidden;
@@ -90,7 +120,7 @@
   display: block;
   width: 20%;
   height: 20%;
-  background-color: #409eff;
+  background-color: #c8f031;
   border-radius: 100%;
   animation: sk-chase-dot-before 2s infinite ease-in-out both;
 }

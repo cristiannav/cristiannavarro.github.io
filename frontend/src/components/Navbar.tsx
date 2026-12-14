@@ -1,99 +1,136 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { toggleLang, useT } from "../i18n";
+import { Chat, Close, Menu } from "./Icons";
 
-const sections = ["about", "skills", "experience", "projects", "education", "contact"] as const;
+const sections = ["hero", "about", "projects", "contact"] as const;
+type SectionId = (typeof sections)[number];
+
+/** Devuelve la sección que cruza la mitad de la pantalla. */
+function useActiveSection() {
+  const [active, setActive] = useState<SectionId>("hero");
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id as SectionId);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+  return active;
+}
+
+const pillSpring = { type: "spring", duration: 0.45, bounce: 0.15 } as const;
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const active = useActiveSection();
+  const { lang, t, profile } = useT();
+  const labels: Record<SectionId, string> = {
+    hero: t.nav.home,
+    about: t.nav.about,
+    projects: t.nav.projects,
+    contact: t.nav.contact,
+  };
   const close = () => setOpen(false);
-  const { lang, t } = useT();
-  const links = sections.map((id) => ({ href: `#${id}`, label: t.nav[id] }));
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 glass">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <header className="gutter-shell sticky top-0 z-50 bg-white/85 backdrop-blur-md sm:rounded-t-[2.5rem]">
+      <nav
+        aria-label={t.nav.label}
+        className="flex items-center justify-between gap-4 py-4 lg:py-6"
+      >
         <a
           href="#hero"
           onClick={close}
-          className="text-lg font-bold text-gradient"
+          aria-label={`${profile.name}, ${t.nav.home}`}
+          className="grid h-12 w-12 place-items-center rounded-full bg-ink text-sm font-bold tracking-tight text-accent transition-transform duration-150 ease-out-strong active:scale-[0.97]"
         >
           CN
         </a>
 
-        {/* Navegación de escritorio */}
-        <ul className="hidden gap-8 md:flex">
-          {links.map((l) => (
-            <li key={l.href}>
+        <ul className="hidden items-center gap-1.5 md:flex">
+          {sections.map((id) => (
+            <li key={id}>
               <a
-                href={l.href}
-                className="text-sm text-slate-300 transition hover:text-neon-cyan"
+                href={`#${id}`}
+                aria-current={active === id ? "location" : undefined}
+                className="relative block rounded-full bg-mist px-5 py-2.5 text-sm transition-colors hover:bg-line"
               >
-                {l.label}
+                {active === id && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    transition={pillSpring}
+                    className="absolute inset-0 rounded-full bg-accent"
+                  />
+                )}
+                <span className="relative">{labels[id]}</span>
               </a>
             </li>
           ))}
         </ul>
 
         <div className="flex items-center gap-2">
-        {/* Selector de idioma */}
-        <button
-          type="button"
-          onClick={toggleLang}
-          aria-label={t.nav.switchLang}
-          title={t.nav.switchLang}
-          className="rounded-full border border-white/10 px-3 py-1 text-xs font-medium text-slate-200 transition hover:border-neon-cyan/50 hover:text-neon-cyan"
-        >
-          {lang === "es" ? "EN" : "ES"}
-        </button>
-
-        {/* Botón hamburguesa (solo mobile) */}
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          className="inline-flex items-center justify-center rounded-md p-2 text-slate-200 transition hover:text-neon-cyan md:hidden"
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+          <button
+            type="button"
+            onClick={toggleLang}
+            aria-label={t.nav.switchLang}
+            title={t.nav.switchLang}
+            className="h-11 rounded-full bg-mist px-4 text-sm font-medium transition hover:bg-line active:scale-[0.97]"
           >
-            {open ? (
-              <path d="M6 6l12 12M6 18L18 6" />
-            ) : (
-              <path d="M3 6h18M3 12h18M3 18h18" />
-            )}
-          </svg>
-        </button>
+            {lang === "es" ? "EN" : "ES"}
+          </button>
+          <a href="#contact" className="btn-outline hidden py-2.5 sm:inline-flex">
+            <Chat width={18} height={18} />
+            {t.nav.talk}
+          </a>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="grid h-11 w-11 place-items-center rounded-full bg-ink text-white transition active:scale-[0.97] md:hidden"
+          >
+            {open ? <Close /> : <Menu />}
+          </button>
         </div>
       </nav>
 
-      {/* Panel de navegación móvil */}
-      {open && (
-        <div id="mobile-menu" className="border-t border-white/10 md:hidden">
-          <ul className="flex flex-col gap-1 px-6 py-4">
-            {links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  onClick={close}
-                  className="block rounded-lg px-2 py-2 text-slate-300 transition hover:bg-white/5 hover:text-neon-cyan"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+            className="overflow-hidden md:hidden"
+          >
+            <ul className="flex flex-col gap-2 pb-5">
+              {sections.map((id) => (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    onClick={close}
+                    aria-current={active === id ? "location" : undefined}
+                    className={`block rounded-2xl px-5 py-3.5 text-base ${
+                      active === id ? "bg-accent" : "bg-mist"
+                    }`}
+                  >
+                    {labels[id]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

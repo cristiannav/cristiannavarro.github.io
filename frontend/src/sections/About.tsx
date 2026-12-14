@@ -1,51 +1,58 @@
-import { Section } from "../components/Section";
+import { Block, Section } from "../components/Section";
+import { ArrowUpRight } from "../components/Icons";
 import { useT } from "../i18n";
+import { Experience } from "./Experience";
+import { Skills } from "./Skills";
+import { Education } from "./Education";
 
 export function About() {
   const { t, profile } = useT();
+  const links = [
+    { href: profile.github, label: "GitHub" },
+    { href: profile.linkedin, label: "LinkedIn" },
+  ];
   return (
-    <Section id="about" eyebrow={t.about.eyebrow} title={t.about.title}>
-      <div className="grid gap-10 md:grid-cols-3">
-        <div className="md:col-span-2">
-          <p className="text-lg leading-relaxed text-slate-300">
-            {profile.summary}
+    <Section id="about" title={t.about.title}>
+      <div className="grid gap-10 pb-14 lg:grid-cols-12 lg:gap-8 lg:pb-20">
+        <p className="text-xl font-light leading-relaxed sm:text-2xl sm:leading-relaxed lg:col-span-8 lg:col-start-5">
+          {profile.summary}
+        </p>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4 lg:col-span-8 lg:col-start-5">
+          <p className="text-muted">
+            {t.about.location}:{" "}
+            <span className="text-ink">{profile.location}</span>
           </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noreferrer"
-              className="text-neon-cyan hover:underline"
-            >
-              GitHub
-            </a>
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="text-neon-cyan hover:underline"
-            >
-              LinkedIn
-            </a>
-          </div>
-        </div>
-        <div className="glass rounded-2xl p-6">
-          <dl className="space-y-4 text-sm">
-            <div>
-              <dt className="text-slate-400">{t.about.experience}</dt>
-              <dd className="text-white">{t.about.experienceValue}</dd>
-            </div>
-            <div>
-              <dt className="text-slate-400">{t.about.inIT}</dt>
-              <dd className="text-white">{t.about.inITValue}</dd>
-            </div>
-            <div>
-              <dt className="text-slate-400">{t.about.location}</dt>
-              <dd className="text-white">{profile.location}</dd>
-            </div>
-          </dl>
+          <ul className="flex gap-2">
+            {links.map((l) => (
+              <li key={l.label}>
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex items-center gap-1.5 rounded-full bg-mist px-4 py-2 text-sm font-medium transition hover:bg-line active:scale-[0.97]"
+                >
+                  {l.label}
+                  <ArrowUpRight
+                    width={16}
+                    height={16}
+                    className="transition-transform duration-200 ease-out-strong group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
+
+      <Block title={t.about.skills}>
+        <Skills />
+      </Block>
+      <Block title={t.about.experience}>
+        <Experience />
+      </Block>
+      <Block title={t.about.education}>
+        <Education />
+      </Block>
     </Section>
   );
 }

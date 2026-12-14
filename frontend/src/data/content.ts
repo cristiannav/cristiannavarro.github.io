@@ -10,6 +10,7 @@ export const profile: Profile = {
   name: "Cristian Navarro",
   role: "Senior Full Stack Developer",
   location: "Buenos Aires — Argentina",
+  photo: "/images/1592751276156.jpeg",
   github: "https://github.com/cristiannav",
   linkedin: "https://linkedin.com/in/cristian-navarro",
   summary:
@@ -19,20 +20,13 @@ export const profile: Profile = {
 export const skills: SkillCategory[] = [
   {
     category: "Frontend",
-    items: [
-      "React",
-      "TypeScript",
-      "JavaScript",
-      "HTML5",
-      "CSS3",
-      "Tailwind CSS",
-    ],
+    items: ["React", "TypeScript", "JavaScript", "Tailwind CSS"],
   },
   {
     category: "Backend",
     items: ["Node.js", "Express.js", "Nest.js", "Python", "Java"],
   },
-  { category: "Bases de datos", items: ["SQL Server", "MySQL"] },
+  { category: "Bases de datos", items: ["SQL Server", "MySQL", "PostgreSQL"] },
   {
     category: "Sistemas operativos",
     items: ["GNU/Linux", "Debian", "Red Hat"],
