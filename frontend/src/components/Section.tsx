@@ -4,16 +4,18 @@ interface SectionProps {
   id: string;
   title: string;
   intro?: string;
+  /** Quita el espacio superior; mantiene el inferior. */
+  flushTop?: boolean;
   children: ReactNode;
 }
 
 /** Sección clara: título a la izquierda, bajada alineada a la columna de contenido. */
-export function Section({ id, title, intro, children }: SectionProps) {
+export function Section({ id, title, intro, flushTop = false, children }: SectionProps) {
   return (
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="gutter-content scroll-mt-24 py-20 lg:py-24"
+      className={`gutter-content scroll-mt-24 ${flushTop ? "pb-20 lg:pb-24" : "py-20 lg:py-24"}`}
     >
       <div className="mb-12 grid gap-6 lg:mb-16 lg:grid-cols-12 lg:gap-8">
         <h2

@@ -19,11 +19,6 @@ const ui = {
     hero: {
       greeting: "Hola 👋 soy",
       titleLines: ["Desarrollador", "Full Stack"],
-      titleAnim: {
-        pause: "Pausar animación del título",
-        play: "Reanudar animación del título",
-        replay: "Repetir animación del título",
-      },
       intro:
         "Senior Full Stack Developer en Buenos Aires. Construyo aplicaciones web de punta a punta, del frontend al backend.",
       cta: "Contactame",
@@ -42,9 +37,7 @@ const ui = {
       education: "Formación",
     },
     projects: {
-      title: "Proyectos destacados",
-      intro:
-        "Sistemas que diseñé y desarrollé para el sector salud, para operaciones internas y como producto propio.",
+      title: "Proyectos",
       impact: "Impacto:",
       visit: "Ver sitio",
     },
@@ -102,7 +95,7 @@ const ui = {
       education: "Education",
     },
     projects: {
-      title: "Featured projects",
+      title: "Projects",
       intro:
         "Systems I designed and built for healthcare, internal operations and my own product.",
       impact: "Impact:",
