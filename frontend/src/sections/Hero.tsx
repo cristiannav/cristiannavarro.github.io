@@ -1,7 +1,7 @@
 import { motion, type Variants } from "framer-motion";
 import { useT } from "../i18n";
 import { DrawnTitle } from "../components/DrawnTitle";
-import { useDrawLoop } from "../hooks/useDrawLoop";
+import { useDrawIn } from "../hooks/useDrawIn";
 
 const ease = [0.23, 1, 0.32, 1] as const;
 const group: Variants = { show: { transition: { staggerChildren: 0.07 } } };
@@ -13,7 +13,7 @@ const item: Variants = {
 export function Hero() {
   const { t, profile } = useT();
   const firstName = profile.name.split(" ")[0];
-  const loop = useDrawLoop(t.hero.titleLines.join("|"));
+  const titleRef = useDrawIn(t.hero.titleLines.join("|"));
   const stats = [
     { value: "6+", label: t.hero.stats.dev },
     { value: "10+", label: t.hero.stats.it },
@@ -39,7 +39,7 @@ export function Hero() {
               className="mt-4 text-[clamp(2.4rem,5.6vw,5.75rem)] lg:mt-6"
             >
               <span className="sr-only">{t.hero.titleLines.join(" ")}</span>
-              <DrawnTitle lines={t.hero.titleLines} svgRef={loop.svgRef} />
+              <DrawnTitle lines={t.hero.titleLines} svgRef={titleRef} />
             </h1>
             <motion.div
               variants={item}
@@ -82,7 +82,7 @@ export function Hero() {
         >
           <motion.p
             variants={item}
-            className="max-w-sm text-lg font-light leading-relaxed text-neutral-400 lg:col-span-5"
+            className="max-w-lg text-lg font-light leading-relaxed text-neutral-400 lg:col-span-5"
           >
             {t.hero.intro}
           </motion.p>

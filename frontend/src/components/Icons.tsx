@@ -50,22 +50,3 @@ export const Close = (p: SVGProps<SVGSVGElement>) => (
     <path d="M6 6l12 12M6 18 18 6" />
   </Icon>
 );
-
-export const Pause = (p: SVGProps<SVGSVGElement>) => (
-  <Icon {...p}>
-    <path d="M9 5v14M15 5v14" />
-  </Icon>
-);
-
-export const Play = (p: SVGProps<SVGSVGElement>) => (
-  <Icon {...p}>
-    <path d="M7 5.5v13a.5.5 0 0 0 .76.43l10.4-6.5a.5.5 0 0 0 0-.86L7.76 5.07A.5.5 0 0 0 7 5.5Z" />
-  </Icon>
-);
-
-export const Replay = (p: SVGProps<SVGSVGElement>) => (
-  <Icon {...p}>
-    <path d="M4 12a8 8 0 1 0 2.35-5.65L4 8.7" />
-    <path d="M4 4v4.7h4.7" />
-  </Icon>
-);
