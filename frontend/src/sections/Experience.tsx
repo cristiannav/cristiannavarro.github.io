@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "../components/Icons";
+import { revealOnView, rise, stagger } from "../lib/reveal";
 import { useT } from "../i18n";
 
 /** Línea de tiempo en acordeón: el puesto actual abre por defecto. */
@@ -9,12 +10,12 @@ export function Experience() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <ul className="border-b border-line">
+    <motion.ul {...revealOnView} variants={stagger()} className="border-b border-line">
       {experience.map((exp, i) => {
         const isOpen = open === i;
         const panelId = `exp-panel-${i}`;
         return (
-          <li key={exp.company} className="border-t border-line first:border-t-0">
+          <motion.li key={exp.company} variants={rise} className="border-t border-line first:border-t-0">
             <button
               type="button"
               aria-expanded={isOpen}
@@ -64,9 +65,9 @@ export function Experience() {
                 </motion.div>
               )}
             </AnimatePresence>
-          </li>
+          </motion.li>
         );
       })}
-    </ul>
+    </motion.ul>
   );
 }
